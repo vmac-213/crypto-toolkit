@@ -11,3 +11,12 @@ def encrypt(message, shift):
     return result
 print(encrypt(message, shift))
 
+def decrypt(message, shift):
+    result = ''
+    for i in range(len(message)):
+        if message.upper()[i] not in alphabet:
+            result += message[i]
+        else:
+            result += alphabet[(alphabet.index(message.upper()[i]) - shift) % 26]
+    return result
+print(decrypt(encrypt(message, shift), shift))
