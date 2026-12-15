@@ -9,6 +9,14 @@ def count_letters(text):
             alphadict[letter] += 1
     return alphadict
 
+def most_common_letter(alphadict):
+    top_letter = max(alphadict, key=alphadict.get)
+    return top_letter
+
 if __name__ == "__main__":
     text = input("Enter the text: ")
-    print(count_letters(text))
+    counts = count_letters(text)
+    print(counts)
+    print(most_common_letter(counts))
+
+
