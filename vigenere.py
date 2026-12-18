@@ -3,12 +3,14 @@ alphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N'
 
 def vigenereencrypt(plaintext, keyword):
     cipher = ''
+    key_pos = 0
     for i in range(len(plaintext)):
         if plaintext.upper()[i] not in alphabet:
             cipher += plaintext[i]
         else:
             case = plaintext[i].isupper()
-            fullindex = alphabet.index(plaintext.upper()[i]) + alphabet.index(keyword.upper()[i % len(keyword)])
+            fullindex = alphabet.index(plaintext.upper()[i]) + alphabet.index(keyword.upper()[key_pos % len(keyword)])
+            key_pos += 1
             if case:
                 cipher += alphabet[fullindex % 26]
             else:
@@ -18,12 +20,14 @@ def vigenereencrypt(plaintext, keyword):
 
 def vigeneredecrypt(cipher, keyword):
     decipher = ''
+    key_pos = 0
     for i in range(len(cipher)):
         if cipher.upper()[i] not in alphabet:
             decipher += cipher[i]
         else:
             case = cipher[i].isupper()
-            decrypt_dex = alphabet.index(cipher.upper()[i]) - alphabet.index(keyword.upper()[i % len(keyword)])
+            decrypt_dex = alphabet.index(cipher.upper()[i]) - alphabet.index(keyword.upper()[key_pos % len(keyword)])
+            key_pos += 1
             if case:
                 decipher += alphabet[decrypt_dex % 26]
             else:
