@@ -11,6 +11,14 @@ def mod_inverse(a, m):
                 return i
     return None
 
+def mod_pow(base, exp, mod):
+    r = 1
+    for i in range(0, exp):
+        r = (r*base) % mod
+    return r
+
+
+
 if __name__ == "__main__":
     a = int(input("Enter the first number: "))
     b = int(input("Enter the second number: "))
