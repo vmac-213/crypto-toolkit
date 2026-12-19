@@ -3,9 +3,17 @@ def gcd(a,b):
         a, b = b, a % b
     return a
 
+def mod_inverse(a, m):
+    if gcd(a, m) == 1:
+        for i in range(1, m):
+            r = a * i % m
+            if r == 1:
+                return i
+    return None
+
 if __name__ == "__main__":
     a = int(input("Enter the first number: "))
     b = int(input("Enter the second number: "))
     print(gcd(a, b))
-
-
+    m = int(input("Enter the modulus: "))
+    print(mod_inverse(a, m))
